@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Happy Birthday Ruuu 🩷</title>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Dancing+Script:wght@600&family=Poppins:wght@300;400;700&family=Great+Vibes&display=swap');
+
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        body { font-family: 'Poppins', sans-serif; overflow-x: hidden; background-color: #fff0f3; }
+
+        /* Main Body Background */
+        .bg-container {
+            position: fixed; top: 0; left: 0; width: 100%; height: 100%;
+            background: url('bg.jpeg') no-repeat center center fixed;
+            background-size: cover; filter: blur(10px); z-index: -1; transform: scale(1.1);
+        }
+
+        #welcome-screen {
+            height: 100vh; display: flex; flex-direction: column;
+            justify-content: center; align-items: center; text-align: center;
+            background: linear-gradient(135deg, rgba(209, 66, 81, 0.95), rgba(255, 175, 189, 0.95));
+            position: fixed; width: 100%; top: 0; left: 0; z-index: 5000; transition: 0.8s;
+        }
+
+        .enter-btn { margin-top: 20px; padding: 15px 45px; font-size: 1.2rem; background: white; color: #d14d72; border: none; border-radius: 50px; cursor: pointer; font-weight: bold; box-shadow: 0 10px 20px rgba(0,0,0,0.2); transition: 0.3s; }
+
+        #main-content { display: none; padding: 60px 20px; text-align: center; min-height: 100vh; }
+        .grid-container { display: grid; grid-template-columns: repeat(2, 1fr); gap: 80px 40px; max-width: 800px; margin: 60px auto; }
+
+        /* ENVELOPE */
+        .envelope-wrapper { position: relative; width: 260px; height: 170px; margin: auto; cursor: pointer; perspective: 1000px; }
+        .envelope { position: relative; width: 100%; height: 100%; background: #e04a5a; border-radius: 0 0 10px 10px; box-shadow: 0 15px 35px rgba(0,0,0,0.3); z-index: 10; }
+        .flap { position: absolute; top: 0; left: 0; width: 100%; height: 100%; border-left: 130px solid transparent; border-right: 130px solid transparent; border-top: 100px solid #d14251; transform-origin: top; transition: 0.6s ease; z-index: 30; }
+        .envelope-wrapper.open .flap { transform: rotateX(180deg); z-index: 5; }
+        
+        .seal { position: absolute; top: 85px; left: 50%; transform: translateX(-50%); width: 60px; height: 60px; background: radial-gradient(circle, #ff4d4d, #801010); border-radius: 50%; border: 3px solid #5a0c14; z-index: 40; transition: 0.4s; }
+        .seal::after { content: '❤'; color: gold; font-size: 1.8rem; display: flex; justify-content: center; align-items: center; height: 100%; }
+        .special-seal { background: radial-gradient(circle, #fff700, #b8860b) !important; width: 75px !important; height: 75px !important; top: 78px !important; box-shadow: 0 0 20px rgba(255, 215, 0, 0.6) !important; }
+
+        /* OVERLAYS WITH INDIVIDUAL BLURRED BACKGROUNDS */
+        .overlay { 
+            display: none; position: fixed; top: 0; left: 0; width: 100%; height: 100%; 
+            z-index: 10000; justify-content: center; align-items: center; flex-direction: column;
+        }
+
+        .overlay::before {
+            content: ""; position: absolute; top: 0; left: 0; width: 100%; height: 100%;
+            background-size: cover; background-position: center; filter: blur(10px); z-index: -1;
+        }
+
+        /* Specific Background Photos */
+        #overlay1::before { background-image: url('postcard_bg1.jpeg'); }
+        #overlay2::before { background-image: url('postcard_bg2.jpeg'); }
+        #overlay3::before { background-image: url('postcard_bg3.jpeg'); }
+        #overlay4::before { background-image: url('final_bg.jpeg'); }
+
+        /* POSTCARD DESIGN */
+        .postcard { 
+            background: #fffcf5; padding: 25px; width: 90%; max-width: 750px; 
+            display: flex; gap: 20px; border-radius: 5px; position: relative; 
+            box-shadow: 0 30px 70px rgba(0,0,0,0.6);
+            transform: rotate(-3deg); transition: 0.5s; z-index: 1;
+        }
+
+        .postcard-img { width: 300px; height: 380px; object-fit: cover; border: 8px solid white; box-shadow: 0 5px 15px rgba(0,0,0,0.1); }
+
+        /* LINED PAPER MESSAGE BOX */
+        .postcard-content { 
+            flex: 1; position: relative; 
+            background-image: linear-gradient(#d1d1d1 1.5px, transparent 1px);
+            background-size: 100% 2.2rem;
+            padding-top: 0.5rem; line-height: 2.2rem;
+            font-family: 'Dancing Script', cursive; font-size: 1.7rem; color: #333;
+        }
+
+        /* LIPSTICK MARKS */
+        .lips { position: absolute; font-size: 2.5rem; opacity: 0.9; pointer-events: none; z-index: 10; }
+        .lips-1 { bottom: 10px; right: 30px; transform: rotate(-10deg); }
+        .lips-2 { top: 15px; left: 20px; transform: rotate(15deg); }
+        .lips-3 { bottom: 50%; right: 5px; transform: rotate(20deg); }
+        .lips-4 { top: 100px; left: 0px; transform: rotate(-25deg); }
+
+        .stamp { position: absolute; top: 10px; right: 10px; width: 65px; height: 80px; border: 2px dashed #d14251; font-size: 2.2rem; display: flex; align-items: center; justify-content: center; opacity: 0.8; transform: rotate(5deg); background: white; }
+
+        @media (max-width: 700px) {
+            .grid-container { grid-template-columns: 1fr; }
+            .postcard { flex-direction: column; transform: rotate(0deg); }
+            .postcard-img { width: 100%; height: 250px; }
+        }
+    </style>
+</head>
+<body>
+
+    <div class="bg-container"></div>
+    <audio id="bgMusic" loop><source src="music.mp3" type="audio/mpeg"></audio>
+
+    <div id="welcome-screen">
+        <h1 style="font-family:'Dancing Script'; font-size:4rem; color:white;">Happy Birthday Ruuu 🩷</h1>
+        <button class="enter-btn" onclick="startSurprise()">Open Your World ✨</button>
+    </div>
+
+    <div id="main-content">
+        <h2 style="font-family:'Dancing Script'; color:white; font-size:3.5rem; text-shadow: 2px 2px 10px #000; margin-bottom: 20px;">Letters For You</h2>
+        <div class="grid-container">
+            <div class="envelope-wrapper" onclick="handleEnvelope(this, 'overlay1')">
+                <div class="flap"></div><div class="envelope"><div class="seal"></div></div>
+                <p style="margin-top:20px; color:white; font-weight:bold;">A Small Hug</p>
+            </div>
+            <div class="envelope-wrapper" onclick="handleEnvelope(this, 'overlay2')">
+                <div class="flap"></div><div class="envelope"><div class="seal"></div></div>
+                <p style="margin-top:20px; color:white; font-weight:bold;">Missing You</p>
+            </div>
+            <div class="envelope-wrapper" onclick="handleEnvelope(this, 'overlay3')">
+                <div class="flap"></div><div class="envelope"><div class="seal"></div></div>
+                <p style="margin-top:20px; color:white; font-weight:bold;">Tired?</p>
+            </div>
+            <div class="envelope-wrapper" onclick="handleEnvelope(this, 'overlay4')">
+                <div class="flap" style="border-top-color: #ffd700;"></div>
+                <div class="envelope" style="background: #daa520;"><div class="seal special-seal"></div></div>
+                <p style="margin-top:20px; color:white; font-weight:bold;">Birthday Magic</p>
+            </div>
+        </div>
+    </div>
+
+    <div id="overlay1" class="overlay">
+        <div class="postcard">
+            <div class="stamp">📮</div><div class="lips lips-1">💋</div><div class="lips lips-2">💋</div><div class="lips lips-3">💋</div>
+            <img src="us1.jpeg" class="postcard-img">
+            <div class="postcard-content">
+                I wish I could wrap you in my arms right now. No matter where we are, my heart always finds its way back to you. ❤️
+            </div>
+        </div>
+        <button class="enter-btn" onclick="closeOverlay('overlay1')">Back</button>
+    </div>
+
+    <div id="overlay2" class="overlay">
+        <div class="postcard" style="transform: rotate(3deg);">
+            <div class="stamp">💌</div><div class="lips lips-1">💋</div><div class="lips lips-4">💋</div><div class="lips lips-2">💋</div>
+            <img src="us2.jpeg" class="postcard-img">
+            <div class="postcard-content">
+                If you miss me, just smile. Every time I see you, I fall in love all over again. You are my sunshine. ✨
+            </div>
+        </div>
+        <button class="enter-btn" onclick="closeOverlay('overlay2')">Back</button>
+    </div>
+
+    <div id="overlay3" class="overlay">
+        <div class="postcard">
+            <div class="stamp">🫂</div><div class="lips lips-1">💋</div><div class="lips lips-2">💋</div><div class="lips lips-4">💋</div>
+            <img src="hug.jpeg" class="postcard-img">
+            <div class="postcard-content">
+                Take a breath. I'm so proud of you and how hard you work. I'm always here for you, today and forever. 🫂
+            </div>
+        </div>
+        <button class="enter-btn" onclick="closeOverlay('overlay3')">Back</button>
+    </div>
+
+    <div id="overlay4" class="overlay">
+        <div style="background: white; padding: 45px; border-radius: 20px; text-align: center; max-width: 600px; width: 90%; position: relative;">
+            <div class="lips lips-1">💋</div><div class="lips lips-2">💋</div>
+            <div style="background: #d14251; color: white; display: inline-block; padding: 15px 50px; font-weight: bold; font-size: 2.5rem; border-radius: 50px; margin-bottom: 20px; box-shadow: 0 10px 20px rgba(209,66,81,0.3);">I LOVE YOU</div>
+            <p style="font-family:'Dancing Script'; font-size:1.9rem; line-height:1.6; font-weight:600;">
+                Ruuu, you are the most beautiful chapter in my life's story. Happy Birthday!
+            </p>
+            <p style="color: #d14d72; font-size: 3.2rem; font-family: 'Great Vibes';">Happy Birthday Bablyy ❤️</p>
+            <button class="enter-btn" style="background: #ffd700; color: #333; margin-top: 15px;" onclick="burstConfetti()">Celebrate! 🥳</button>
+        </div>
+        <button class="enter-btn" style="background:#d14251; color:white; margin-top: 25px;" onclick="closeOverlay('overlay4')">Back</button>
+    </div>
+
+    <script>
+        function startSurprise() {
+            document.getElementById('bgMusic').play().catch(() => {});
+            document.getElementById('welcome-screen').style.opacity = '0';
+            setTimeout(() => {
+                document.getElementById('welcome-screen').style.display = 'none';
+                document.getElementById('main-content').style.display = 'block';
+            }, 800);
+            startHearts();
+        }
+        function handleEnvelope(element, overlayId) {
+            element.classList.add('open');
+            setTimeout(() => { document.getElementById(overlayId).style.display = 'flex'; }, 800);
+        }
+        function closeOverlay(id) {
+            document.getElementById(id).style.display = 'none';
+            document.querySelectorAll('.envelope-wrapper').forEach(env => env.classList.remove('open'));
+        }
+        function startHearts() {
+            setInterval(() => {
+                const h = document.createElement('div');
+                h.innerHTML = '❤';
+                h.style.cssText = `position:fixed; bottom:-20px; left:${Math.random()*100}vw; animation: floatUp 4s linear forwards; color:#d14d72; font-size:${Math.random()*15+10}px; z-index:9999; opacity:0.8; pointer-events:none;`;
+                document.body.appendChild(h);
+                setTimeout(() => h.remove(), 4000);
+            }, 300);
+        }
+        function burstConfetti() {
+            for (let i = 0; i < 60; i++) {
+                const c = document.createElement('div');
+                c.style.cssText = `position:fixed; top:-10px; left:50%; width:10px; height:10px; background:hsl(${Math.random()*360},100%,70%); --x:${(Math.random()-0.5)*100}vw; animation: fall 3s ease-in forwards; z-index:20000;`;
+                document.body.appendChild(c);
+            }
+        }
+    </script>
+    <style>
+        @keyframes floatUp { to { transform: translateY(-110vh) rotate(360deg); opacity: 0; } }
+        @keyframes fall { to { transform: translate(var(--x), 100vh) rotate(360deg); } }
+    </style>
+</body>
+</html>
